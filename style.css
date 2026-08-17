@@ -1,0 +1,337 @@
+/* ============================================
+   MIDNIGHT LEDGER — Expense Tracker
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --ink-950: #0a0e13;
+    --ink-900: #10161d;
+    --ink-800: #161e27;
+    --ink-700: #1e2833;
+    --line: rgba(201, 162, 39, 0.16);
+    --line-strong: rgba(201, 162, 39, 0.32);
+
+    --brass: #c9a227;
+    --brass-bright: #e6c25c;
+    --parchment: #ece6d6;
+    --parchment-dim: #a7ada0;
+    --muted: #6f7a88;
+    --danger: #b5544b;
+    --danger-bright: #d1786f;
+
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --radius: 14px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 64px 20px 80px;
+    font-family: var(--sans);
+    color: var(--parchment);
+    background:
+        radial-gradient(ellipse 900px 500px at 50% -10%, rgba(201, 162, 39, 0.08), transparent 60%),
+        radial-gradient(ellipse 1200px 800px at 50% 100%, rgba(30, 40, 51, 0.6), transparent 70%),
+        var(--ink-950);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* subtle film grain for a cinematic finish */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* vignette */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    box-shadow: inset 0 0 220px rgba(0, 0, 0, 0.65);
+}
+
+/* ============================================
+   ORDER: hero total → entry form → ledger list
+   ============================================ */
+
+h3 { order: 1; }
+#container { order: 2; }
+#expense-list { order: 3; }
+
+/* ============================================
+   HERO TOTAL
+   ============================================ */
+
+h3 {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: 400;
+    text-align: center;
+    color: var(--parchment);
+}
+
+h3::before {
+    content: "THIS MONTH'S LEDGER";
+    display: block;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--brass);
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--parchment-dim);
+}
+
+h3 #total {
+    display: block;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-size: clamp(48px, 9vw, 72px);
+    line-height: 1.1;
+    color: var(--parchment);
+    margin-top: 4px;
+    letter-spacing: -0.01em;
+}
+
+/* double ledger rule beneath the total */
+h3::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 5px;
+    margin-top: 20px;
+    border-top: 1.5px solid var(--line-strong);
+    border-bottom: 1.5px solid var(--line);
+}
+
+/* ============================================
+   ENTRY CARD (form)
+   ============================================ */
+
+#container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(180deg, var(--ink-800), var(--ink-900));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow:
+        0 30px 60px -20px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+#expense-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#expense-form input,
+#expense-form select {
+    width: 100%;
+    padding: 13px 14px;
+    background: var(--ink-950);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    color: var(--parchment);
+    font-family: var(--sans);
+    font-size: 14.5px;
+    outline: none;
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+#expense-form input::placeholder {
+    color: var(--muted);
+}
+
+#expense-form input:focus,
+#expense-form select:focus {
+    border-color: var(--brass);
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.12);
+}
+
+#expense-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a227' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+#expense-form select option {
+    background: var(--ink-800);
+    color: var(--parchment);
+}
+
+#expense-form button[type="submit"] {
+    margin-top: 6px;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(180deg, var(--brass-bright), var(--brass));
+    color: var(--ink-950);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+#expense-form button[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px -8px rgba(201, 162, 39, 0.5);
+}
+
+#expense-form button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   LEDGER LIST
+   ============================================ */
+
+#expense-list {
+    position: relative;
+    z-index: 1;
+    list-style: none;
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+}
+
+#expense-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 4px;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14.5px;
+    color: var(--parchment);
+    transition: background 0.2s var(--ease);
+}
+
+#expense-list li:hover {
+    background: rgba(201, 162, 39, 0.04);
+}
+
+#expense-list li:first-child {
+    padding-top: 4px;
+}
+
+#expense-list li:last-child {
+    border-bottom: none;
+}
+
+#expense-list li .delete-btn {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid transparent;
+    color: var(--danger);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+#expense-list li .delete-btn:hover {
+    opacity: 1;
+    color: var(--danger-bright);
+    background: rgba(181, 84, 75, 0.1);
+}
+
+/* empty state */
+#expense-list:empty::before {
+    content: "No entries yet — add your first expense above.";
+    display: block;
+    text-align: center;
+    padding: 20px 10px;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-style: italic;
+}
+
+/* ============================================
+   ACCESSIBILITY & POLISH
+   ============================================ */
+
+:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: rgba(201, 162, 39, 0.3);
+    color: var(--parchment);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 40px 16px 60px;
+        gap: 20px;
+    }
+    #container {
+        padding: 22px;
+    }
+    #expense-list li {
+        font-size: 13.5px;
+    }
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+    <form id="expense-form">
+        <input type="text" id="description" placeholder="Description" required>
+        <input type="number" id="amount" placeholder="Amount" required>
+        <select id="category">
+            <option value="food">Food</option>
+            <option value="transport">Transport</option>
+            <option value="other">Other</option>
+        </select>
+        <button type="submit">Add Expense</button>
+    </form>
+    </div>
+
+    <h3>Total: $<span id="total">0</span></h3>
+    <ul id="expense-list"></ul>
+    <script src="index.js"></script>
+</body>
+</html>
